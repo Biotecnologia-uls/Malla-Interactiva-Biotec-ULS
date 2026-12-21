@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Malla interactiva · Ingeniería en Biotecnología</title>
+<meta name="claude:search" content="Malla curricular interactiva de Ingeniería en Biotecnología de la Universidad de La Serena. Los ramos con prerrequisitos aparecen bloqueados y se desbloquean al marcar como aprobados los anteriores. Permite elegir mención en Alimentos o Procesos Sustentables y muestra el avance. Parecida a una malla interactiva o checklist de carrera.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#17302a;--mut:#6b7f78;--line:#d3ddd8;--ok:#1f8a5b;--okbg:#dff3e8;--av:#1b5fa8;--avbg:#e6f0fb;--lk:#e9edeb;--lkink:#8a9a94;--hd:#123d34;--hdink:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a17;--card:#17251f;--ink:#e3efe9;--mut:#8ea69c;--line:#2a3d35;--ok:#4fd197;--okbg:#17382b;--av:#6db0f5;--avbg:#14283d;--lk:#1a2622;--lkink:#62766d;--hd:#1d4a3f;--hdink:#fff}}
+:root[data-theme="dark"]{--bg:#0f1a17;--card:#17251f;--ink:#e3efe9;--mut:#8ea69c;--line:#2a3d35;--ok:#4fd197;--okbg:#17382b;--av:#6db0f5;--avbg:#14283d;--lk:#1a2622;--lkink:#62766d;--hd:#1d4a3f;--hdink:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;line-height:1.35}
+header{padding:20px 16px 8px;max-width:1500px;margin:auto}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,4vw,32px);margin:0 0 4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.prog{flex:1 1 260px;min-width:220px}
+.track{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;background:var(--ok);transition:width .3s}
+.pt{font-size:14px;margin-top:4px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button,.rst{font:inherit;font-size:14px;padding:8px 12px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--hd);color:var(--hdink)}
+.rst{border:1px solid var(--line);border-radius:8px}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin:12px 0 0}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:2px solid}
+.wrap{max-width:1500px;margin:auto;padding:8px 16px 28px;overflow-x:auto}
+.grid{display:flex;gap:10px;min-width:max-content}
+.col{width:150px;display:flex;flex-direction:column;gap:8px}
+.lv{background:var(--hd);color:var(--hdink);text-align:center;padding:9px 4px;border-radius:6px;font-size:14px;font-weight:700}
+.c{font:inherit;font-size:13px;text-align:left;padding:10px 9px;min-height:68px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.c small{font-size:11px;color:var(--mut)}
+.c.av{border-color:var(--av);background:var(--avbg)}
+.c.ok{border-color:var(--ok);background:var(--okbg)}
+.c.ok b::before{content:"✓ ";color:var(--ok)}
+.c.lk{background:var(--lk);color:var(--lkink);cursor:not-allowed;border-style:dashed}
+.c.lk b::before{content:"🔒 "}
+.c:focus-visible,.seg button:focus-visible,.rst:focus-visible{outline:3px solid var(--av);outline-offset:2px}
+.free{max-width:1500px;margin:0 auto;padding:0 16px 40px}
+.free .c{width:230px}
+.free h2{font-size:14px;color:var(--mut);margin:0 0 8px;font-weight:600}
+</style>
+</head>
+<body>
+<header>
+<h1>Malla interactiva · Ingeniería en Biotecnología</h1>
+<p class="sub">Universidad de La Serena · Plan 25019. Toca un ramo disponible para marcarlo como aprobado; volver a tocarlo lo desmarca.</p>
+<div class="bar">
+<div class="prog"><div class="track"><div class="fill" id="fill"></div></div><div class="pt" id="pt"></div></div>
+<div class="seg" role="group" aria-label="Mención">
+<button id="mA" aria-pressed="true">Mención Alimentos</button>
+<button id="mS" aria-pressed="false">Mención Procesos Sustentables</button>
+</div>
+<button class="rst" id="rst">Reiniciar avance</button>
+</div>
+<div class="leg"><span><i style="border-color:var(--lkink);border-style:dashed;background:var(--lk)"></i>Bloqueado</span><span><i style="border-color:var(--av);background:var(--avbg)"></i>Disponible</span><span><i style="border-color:var(--ok);background:var(--okbg)"></i>Aprobado</span></div>
+</header>
+<div class="wrap"><div class="grid" id="grid"></div></div>
+<div class="free" id="free"></div>
+<script>
+var C=[
+["mat1","Matemáticas I",1,[]],["bio","Biología General",1,[]],["qgen","Química General",1,[]],["intro","Introducción a la Ingeniería en Biotecnología",1,[]],["etica","Ética Profesional",1,[]],
+["mat2","Matemáticas II",2,["mat1"]],["qorg","Química Orgánica",2,["qgen"]],["fis1","Física I",2,["mat1"]],["ips","Introducción a los Procesos Sustentables en la Industria",2,[]],["herr","Herramientas Computacionales para Ingeniería",2,[]],["ing1","Inglés I",2,[]],
+["mat3","Matemáticas III",3,["mat2"]],["bioq","Bioquímica General",3,["qorg"]],["anal","Análisis Instrumental",3,["qgen"]],["fis2","Física II",3,["fis1"]],["escr","Escritura de Informes y Presentación de Resultados",3,[]],["lider","Liderazgo y Trabajo en Equipo",3,[]],
+["dise","Diseño Experimental",4,["mat3"]],["micro","Microbiología Aplicada",4,["bioq"]],["termo","Termodinámica para Ingeniería en Biotecnología",4,["mat3","fis2"]],["bal","Balance de Materia y Energía",4,["mat3","fis2"]],["eco","Economía y Responsabilidad Social",4,[]],["ing2","Inglés II",4,["ing1"]],
+["bmol","Biología Molecular",5,["micro"]],["dism","Disminución y Tratamiento de Residuos",5,[]],["ft1","Fenómenos de Transporte I",5,["bal"]],["ft2","Fenómeno de Transporte II",5,["bal"]],["ti1","Taller Innovación y Emprendimiento I",5,["@4"]],["ing3","Inglés III",5,["ing2"]],
+["igen","Ingeniería Genética",6,["bmol"]],["bpm","Buenas Prácticas de Manufactura y HACCP",6,[]],["ft3","Fenómeno de Transporte III",6,["ft2"]],["opu","Operaciones Unitarias",6,["ft1","ft2"]],["ti2","Taller Innovación y Emprendimiento II",6,["ti1"]],
+["dpl","Diseño de Plantas",7,["ft3","opu"]],["biot","Biotecnología",7,["igen"]],["scal","Sistemas y Control de Calidad",7,[]],["ferm","Fermentaciones y Bioprocesos",7,["bpm"]],["pbt","Procesos a Bajas Temperaturas",7,["opu"]],["ti3","Taller Innovación y Emprendimiento III",7,["ti2"]],
+["st1","Seminario de Título 1",8,[]],["inoc","Inocuidad en Alimentos",8,[],"A"],["proa","Procesamientos de Alimentos",8,[],"A"],["sust","Sustentabilidad de Procesos",8,[],"S"],["bamb","Biotecnología Ambiental",8,[],"S"],["pat","Procesos a Altas Temperaturas",8,["opu"]],["ti4","Taller Innovación y Emprendimiento IV",8,["ti3"]],
+["prac","Práctica Profesional",8.5,[]],
+["st2","Seminario de Título 2",9,[]],["eval","Evaluación Sensorial",9,[],"A"],["fpa","Formación Profesional Mención Alimentos",9,[],"A"],["proy","Proyectos y Transferencia Científico-Tecnológico",9,[],"S"],["fps","Formación Profesional Mención Procesos Sustentables",9,[],"S"],
+["ddhh","Ampliando la mirada en Derechos Humanos, Violencia y Discriminación de Género, Interculturalidad y Ciudadanía",0,[]]
+].map(function(r){return{id:r[0],n:r[1],l:r[2],p:r[3],m:r[4]||""}});
+var by={};C.forEach(function(c){by[c.id]=c});
+var done={},men="A",ask=false;
+try{var s=JSON.parse(localStorage.getItem("malla-bio")||"{}");done=s.d||{};men=s.m||"A"}catch(e){}
+function save(){try{localStorage.setItem("malla-bio",JSON.stringify({d:done,m:men}))}catch(e){}}
+function ok(c){return c.p.every(function(x){return x==="@4"?C.filter(function(k){return k.l>=1&&k.l<=4}).every(function(k){return done[k.id]}):done[x]})}
+function vis(c){return !c.m||c.m===men}
+function toggle(id){var c=by[id];
+if(done[id]){delete done[id];var ch=true;while(ch){ch=false;C.forEach(function(k){if(done[k.id]&&!ok(k)){delete done[k.id];ch=true}})}}
+else if(ok(c)){done[id]=1}
+save();render()}
+function req(c){return c.p.map(function(x){return x==="@4"?"Niveles 1 a 4 completos":by[x].n}).join(" + ")}
+function card(c){var st=done[c.id]?"ok":ok(c)?"av":"lk";
+var b=document.createElement("button");b.className="c "+st;
+b.innerHTML="<b></b>"+(st==="lk"&&c.p.length?"<small></small>":"");
+b.firstChild.textContent=c.n;
+if(b.children[1])b.children[1].textContent="Requiere: "+req(c);
+b.setAttribute("aria-disabled",st==="lk");
+b.onclick=function(){if(st!=="lk")toggle(c.id)};
+return b}
+function render(){
+var g=document.getElementById("grid");g.innerHTML="";
+[1,2,3,4,5,6,7,8,8.5,9].forEach(function(l){
+var col=document.createElement("div");col.className="col";
+var h=document.createElement("div");h.className="lv";h.textContent=l===8.5?"Práctica":l+"° Nivel";col.appendChild(h);
+C.filter(function(c){return c.l===l&&vis(c)}).forEach(function(c){col.appendChild(card(c))});
+g.appendChild(col)});
+var f=document.getElementById("free");f.innerHTML="<h2>Se puede cursar en cualquier momento</h2>";f.appendChild(card(by.ddhh));
+var all=C.filter(vis),n=all.filter(function(c){return done[c.id]}).length;
+document.getElementById("fill").style.width=(100*n/all.length)+"%";
+document.getElementById("pt").textContent=n+" de "+all.length+" ramos aprobados ("+Math.round(100*n/all.length)+"%)";
+document.getElementById("mA").setAttribute("aria-pressed",men==="A");
+document.getElementById("mS").setAttribute("aria-pressed",men==="S");
+var r=document.getElementById("rst");r.textContent=ask?"¿Seguro? Toca de nuevo para borrar todo":"Reiniciar avance"}
+document.getElementById("mA").onclick=function(){men="A";save();render()};
+document.getElementById("mS").onclick=function(){men="S";save();render()};
+document.getElementById("rst").onclick=function(){if(!ask){ask=true;render();setTimeout(function(){ask=false;render()},4000)}else{done={};ask=false;save();render()}};
+render();
+</script>
+</body>
+</html>
